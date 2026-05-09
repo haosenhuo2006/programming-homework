@@ -1,16 +1,15 @@
-#include <math.h>
 #include <stdbool.h>
 #include <stdio.h>
-void printTemplate(int year, int month, int startDay);
+
+bool isLeapYear(int year);
 int getStartDay(int year, int month);
 void printCalendar(int year, int month);
-bool isLunarYear(int year);
+void printTemplate(int year, int month, int startDay);
 
 void printCalendar(int year, int month)
 {
-    if (year < 2015 || month > 12 || month < 1)
+    if (year < 2015 || month < 1 || month > 12)
     {
-        printf("unable to print\n");
         return;
     }
     int startDay = getStartDay(year, month);
@@ -22,14 +21,7 @@ int getStartDay(int year, int month)
     long sumDays = 0;
     for (int i = 2015; i < year; ++i)
     {
-        if (isLunarYear(i))
-        {
-            sumDays += 366;
-        }
-        else
-        {
-            sumDays += 365;
-        }
+        sumDays += isLeapYear(i) ? 366 : 365;
     }
     for (int i = 1; i < month; ++i)
     {
@@ -43,47 +35,42 @@ int getStartDay(int year, int month)
         }
         if (i == 2)
         {
-            if (isLunarYear(year))
-            {
-                sumDays -= 1;
-            }
-            else
-            {
-                sumDays -= 2;
-            }
+            sumDays -= isLeapYear(year) ? 1 : 2;
         }
     }
-    sumDays += 1;
-    return (sumDays + 4) % 7;
+    return (int)((sumDays + 4) % 7);
 }
 
-bool isLunarYear(int year)
+bool isLeapYear(int year)
 {
     return (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
 }
 
 void printTemplate(int year, int month, int startDay)
 {
-    printf("--------------------------\n");
-    printf("Calendar %d-%d\n", year, month);
-    printf("--------------------------\n");
-    printf("Su  Mo  Tu  We  Th  Fr  Sa\n");
-    for (int i = 0; i < startDay; ++i)
-    {
-        printf("    ");
-    }
     int days;
-    if (month == 1 || month == 3 || month == 5 || month == 7 || month == 8 || month == 10 || month == 12)
+    if (month == 1 || month == 3 || month == 5 || month == 7 ||
+        month == 8 || month == 10 || month == 12)
     {
         days = 31;
+    }
+    else if (month == 2)
+    {
+        days = isLeapYear(year) ? 29 : 28;
     }
     else
     {
         days = 30;
     }
-    if (month == 2)
+
+    printf("Calendar %d-%d\n", year, month);
+    printf("--------------------------\n");
+    printf("Su  Mo  Tu  We  Th  Fr  Sa\n");
+    printf("--------------------------\n");
+
+    for (int i = 0; i < startDay; ++i)
     {
-        days = isLunarYear(year) ? 29 : 28;
+        printf("    ");
     }
     for (int i = 1; i <= days; i++)
     {
@@ -93,15 +80,13 @@ void printTemplate(int year, int month, int startDay)
             printf("\n");
         }
     }
+    printf("\n--------------------------\n");
 }
 
 int main()
 {
     int year, month;
-    printf("please put in the year:");
-    scanf("%d", &year);
-    printf("please put in the month:");
-    scanf("%d", &month);
+    scanf("%d %d", &year, &month);
     printCalendar(year, month);
     return 0;
 }

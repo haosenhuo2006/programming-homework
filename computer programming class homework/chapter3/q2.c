@@ -1,6 +1,5 @@
-#include <math.h>
-#include <stdbool.h>
 #include <stdio.h>
+
 int gcd(int a, int b)
 {
     while (b != 0)
@@ -15,12 +14,7 @@ int gcd(int a, int b)
 int main()
 {
     int a, b;
-    printf("please put in the first number:\n");
-    scanf("%d", &a);
-    printf("please put in the second number:\n");
-    scanf("%d", &b);
-    int res = gcd(a, b);
-    printf("the gcd of %d and %d is %d", a, b, res);
-
+    scanf("%d %d", &a, &b);
+    printf("%d\n", gcd(a, b));
     return 0;
 }
